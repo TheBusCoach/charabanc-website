@@ -68,7 +68,7 @@ NAV = [
         ("Commercial Financing", "commercial-financing.html"),
         ("Corporate Services", "corporate-services.html"),
     ]),
-    ("Resources", "resources.html", None),
+    ("Apply", "resources.html", None),        # Mike 12/1: menu says Apply
 ]
 
 def header_html(active):
