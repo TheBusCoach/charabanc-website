@@ -1,5 +1,41 @@
 # Charabanc Financial — SEO Log
 
+## 2026-12-07 — Title-tag length cleanup (motorcoach + manufacturing/printing)
+
+**What changed:** Shortened the two page titles flagged over the ~60-character
+guideline in the last two weekly logs:
+- `motorcoach-financing.html`: "Motorcoach &amp; Charter Bus Loans and TRAC Leases |
+  Charabanc Financial" (68 chars) → "Motorcoach &amp; Charter Bus Financing | Charabanc
+  Financial" (56 chars).
+- `manufacturing-printing.html`: "Manufacturing &amp; Printing Equipment Loans |
+  Charabanc Financial" (62 chars) → "Manufacturing &amp; Printing Financing |
+  Charabanc Financial" (56 chars).
+
+Only the `<title>`/`og:title`/`twitter:title` tags changed (both pages' `seo_title` in
+`build_pages.py`); meta descriptions, H1s, and body copy are untouched, so the "loans
+and TRAC leases" / "equipment loans" detail still shows in the description and page
+body — it's only trimmed from the title tag. No new facts, rates, or claims.
+
+**Why:** Every landing page in the original backlog list (#4) has shipped as of last
+week, and every remaining backlog item needs Search Console, GBP, directory logins, or
+facts only Alex/Frank have. These two titles were the one concrete, public-research-only
+cleanup item explicitly flagged as the next candidate in the 2026-10-26 and 2026-11-16
+log entries, so that's this week's one meaningful change.
+
+**Needs Alex:** none — this is a pure title-length trim with no new claims.
+
+**Validated:** JSON-LD parses on every page, exactly one `<h1>` per page, no broken
+internal `.html` links, every page's title is now ≤60 characters (full sitewide
+title-length check re-run, not just the two changed pages). Diff is limited to the two
+pages' `<title>`, `og:title`, and `twitter:title` tags — no other markup changed.
+
+**What's next:** All items still blocked on Alex/Mike/Steven or external access: Search
+Console sitemap/indexing status and baseline pull, Google Business Profile address fix
++ directory citation cleanup, expanding the thin industry pages with real detail, and
+the footer "Equipment Inventory" link decision. No further public-research-only backlog
+items are queued; next week's pick will likely need one of the above to unblock, or a
+fresh idea surfaced from competitor/keyword research.
+
 ## 2026-11-16 — New landing page: Motorcoach & Bus Refinancing
 
 **What changed:** Added `/motorcoach-refinancing` using the existing landing-page

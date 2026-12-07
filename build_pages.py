@@ -815,7 +815,7 @@ industry_page(
     "manufacturing-printing.html", "Manufacturing / Printing Financing", "$250,000",
     "CHARABANC's manufacturing and printing financing is fast, affordable and reputable, covering all types of production equipment.",
     ["Scanners", "Fabricating Systems", "38&ndash;350 Ton Punch Presses", "Weld Cells", "Press Brakes", "Machine Tools", "Lasers", "Shuttle Systems"],
-    seo_title="Manufacturing & Printing Equipment Loans",
+    seo_title="Manufacturing & Printing Financing",
     seo_desc="Financing for punch presses, press brakes, weld cells, lasers, machine tools and printing equipment. New and used, up to $250,000, with 100% financing available.",
 )
 
@@ -1058,7 +1058,7 @@ mc_body = (
                ("Download a Credit Application", "resources.html"), ("Contact Us", "contact.html"))
 )
 write("motorcoach-financing.html", page(
-    "Motorcoach & Charter Bus Loans and TRAC Leases",
+    "Motorcoach & Charter Bus Financing",
     "Motorcoach and charter bus loans and TRAC leases for charter and tour operators. New and used coaches, app-only approvals to $750K in hours.",
     "industries.html", mc_body,
     extra_head=mc_faq_ld + breadcrumb_ld([("Industries", "industries.html"), ("Transportation", "transportation.html"), ("Motorcoach Financing", "motorcoach-financing.html")]),
