@@ -317,6 +317,34 @@ h2.section-title{ font-size:var(--fs-xl); margin-bottom:0.9rem; }
 .checkbox-group label{ display:flex; align-items:center; gap:0.45rem; font-size:var(--fs-xs); font-weight:400; margin-bottom:0; }
 .checkbox-group input[type="checkbox"]{ width:auto; margin:0; }
 
+/* ---------- apply page (online credit application, 12/11) ---------- */
+.apply-form{ max-width:980px; }
+.apply-form{ gap:2rem; }
+.apply-section{ display:flex; flex-direction:column; gap:1.1rem; border-top:1px solid var(--line) !important; padding-top:1.6rem !important; }
+.apply-section legend{ font-family:var(--font-serif); font-size:var(--fs-lg); font-weight:400; color:var(--ink); margin-bottom:1rem; display:flex; align-items:center; gap:0.7rem; float:left; width:100%; }
+.apply-section legend + *{ clear:both; }
+.apply-num{ display:inline-flex; align-items:center; justify-content:center; width:2rem; height:2rem; border-radius:50%; background:var(--ink); color:#fff; font-family:var(--font-sans); font-size:var(--fs-sm); }
+.form-row.three{ grid-template-columns:1fr 1fr 1fr; }
+.opt{ font-weight:400; color:var(--ink-muted); }
+.field-note{ font-size:var(--fs-xs); color:var(--ink-muted); margin:0 0 0.4rem; }
+.contact-form select{ width:100%; border:1px solid var(--line); border-radius:4px; padding:0.7rem 0.85rem; font-family:var(--font-sans); font-size:var(--fs-base); background:var(--paper); color:var(--ink); }
+.contact-form .label{ display:block; font-size:var(--fs-xs); font-weight:700; color:var(--ink); margin-bottom:0.5rem; }
+.radios label{ font-size:var(--fs-sm); }
+.radios input[type="radio"]{ width:auto; margin:0; }
+.owner-h{ font-size:var(--fs-md); margin:0; }
+.more-owner{ border:1px solid var(--line); border-radius:6px; padding:0.9rem 1.1rem; }
+.more-owner summary{ cursor:pointer; font-weight:700; font-size:var(--fs-sm); }
+.more-owner[open]{ display:flex; flex-direction:column; gap:1.1rem; }
+.more-owner[open] summary{ margin-bottom:0.3rem; }
+.file-field input[type="file"]{ padding:0.6rem; background:var(--cream); font-size:var(--fs-sm); }
+.certify{ font-size:var(--fs-xs); color:var(--ink-muted); line-height:1.55; margin:0; }
+.contact-form label.agree{ display:flex; align-items:flex-start; gap:0.6rem; font-size:var(--fs-sm); font-weight:700; }
+.agree input[type="checkbox"]{ width:1.4rem; height:1.4rem; flex:none; margin:0.2rem 0 0; }
+.other-forms{ margin-top:4rem; border-top:1px solid var(--line); padding-top:2.5rem; }
+.other-forms h2{ font-size:var(--fs-lg); margin-bottom:0.5rem; }
+.more-note{ display:none; border:1px solid var(--ink); border-radius:6px; padding:0.6rem 1.2rem; margin-bottom:1.5rem; text-align:left; }
+.more-note:target{ display:block; }
+
 /* ---------- footer ---------- */
 footer{ background:var(--charcoal-2); color:#B5B5B5; padding:3.5rem 0 2rem; font-size:var(--fs-sm); }
 .footer-grid{ display:grid; grid-template-columns:1.6fr 1fr 1fr 1fr; gap:2rem; margin-bottom:2.5rem; }
@@ -341,7 +369,7 @@ footer a:hover{ color:#fff; }
   .feature-list{ grid-template-columns:1fr; }
   .resource-cards{ grid-template-columns:1fr; }
   .contact-layout{ grid-template-columns:1fr; }
-  .form-row{ grid-template-columns:1fr; }
+  .form-row, .form-row.three{ grid-template-columns:1fr; }
 }
 /* phone: footer columns stack so the long email address can't push the page sideways (fix 2026-10-05) */
 @media (max-width:600px){
