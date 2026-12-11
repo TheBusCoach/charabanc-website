@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Credit Applications &amp; Forms | Charabanc Financial</title>
-<meta name="description" content="Download Charabanc Financial credit applications: full financials, application only, personal financial statement, and a church application for houses of worship.">
+<title>Apply for Financing | Charabanc Financial</title>
+<meta name="description" content="Apply online for motorcoach, bus and equipment financing with Charabanc Financial: a short credit application with document upload, plus the personal financial statement and church application.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="favicon-32.png" sizes="32x32">
 <link rel="icon" type="image/png" href="favicon-180.png" sizes="180x180">
@@ -46,12 +46,12 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Charabanc Financial">
 <meta property="og:url" content="https://charabancfinancial.com/resources">
-<meta property="og:title" content="Credit Applications &amp; Forms | Charabanc Financial">
-<meta property="og:description" content="Download Charabanc Financial credit applications: full financials, application only, personal financial statement, and a church application for houses of worship.">
+<meta property="og:title" content="Apply for Financing | Charabanc Financial">
+<meta property="og:description" content="Apply online for motorcoach, bus and equipment financing with Charabanc Financial: a short credit application with document upload, plus the personal financial statement and church application.">
 <meta property="og:image" content="https://charabancfinancial.com/assets/logo.png">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Credit Applications &amp; Forms | Charabanc Financial">
-<meta name="twitter:description" content="Download Charabanc Financial credit applications: full financials, application only, personal financial statement, and a church application for houses of worship.">
+<meta name="twitter:title" content="Apply for Financing | Charabanc Financial">
+<meta name="twitter:description" content="Apply online for motorcoach, bus and equipment financing with Charabanc Financial: a short credit application with document upload, plus the personal financial statement and church application.">
 <meta name="twitter:image" content="https://charabancfinancial.com/assets/logo.png">
 </head>
 <body>
@@ -75,61 +75,90 @@
 
 <div class="page-header">
   <div class="wrap">
-    <div class="eyebrow sans">Download our PDF Forms</div>
-    <h1>Resources</h1>
-    <p class="lede">Credit applications and financial statement forms. Each credit application includes a cover sheet listing everything to send with it.</p>
+    <div class="eyebrow sans">Apply</div>
+    <h1>Apply for Financing</h1>
+    <p class="lede">Fill out our credit application and upload your documents. It takes about 10 minutes, and it goes straight to our credit team.</p>
   </div>
 </div>
 <section class="block">
-  <div class="wrap">
-    <div class="resource-groups">
-      <div class="resource-group">
-        <h2>Full Financials</h2>
-        <p class="group-note">Credit application with business tax returns and financial statements.</p>
-        <div class="resource-cards">
-          <a class="resource-card" href="assets/resources/Credit-App-Full-Financials.pdf" download>
-            <span class="rhead">
-              <span class="ricon">PDF</span>
-              <span class="rtext">
-                <span class="rname">Credit App &ndash; Full Financials</span>
-                <span class="rmeta">PDF &middot; cover sheet + application</span>
-              </span>
-            </span>
-            <span class="rdl">Download</span>
-          </a>
-          <a class="resource-card" href="assets/resources/Personal-Financial-Statement.pdf" download>
+  <div class="wrap apply-wrap">
+    <form class="contact-form apply-form" method="POST" action="https://docs.charabancfinancial.com/charabanc/apply" enctype="multipart/form-data">
+      <p class="hp-field"><label>Don't fill this out: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
+      <fieldset class="apply-section"><legend><span class="apply-num">1</span> Your company</legend>
+      <div class="form-row"><div><label for="company">Company name</label><input type="text" id="company" name="company" required></div><div><label for="dba">DBA (doing business as) <span class="opt">(optional)</span></label><input type="text" id="dba" name="dba"></div></div>
+      <div><label for="address">Company address</label><input type="text" id="address" name="address" required></div>
+      <div class="form-row three"><div><label for="city">City</label><input type="text" id="city" name="city" required></div><div><label for="state">State</label><select id="state" name="state" required><option value="">Choose</option><option>AL</option><option>AK</option><option>AZ</option><option>AR</option><option>CA</option><option>CO</option><option>CT</option><option>DE</option><option>DC</option><option>FL</option><option>GA</option><option>HI</option><option>ID</option><option>IL</option><option>IN</option><option>IA</option><option>KS</option><option>KY</option><option>LA</option><option>ME</option><option>MD</option><option>MA</option><option>MI</option><option>MN</option><option>MS</option><option>MO</option><option>MT</option><option>NE</option><option>NV</option><option>NH</option><option>NJ</option><option>NM</option><option>NY</option><option>NC</option><option>ND</option><option>OH</option><option>OK</option><option>OR</option><option>PA</option><option>RI</option><option>SC</option><option>SD</option><option>TN</option><option>TX</option><option>UT</option><option>VT</option><option>VA</option><option>WA</option><option>WV</option><option>WI</option><option>WY</option></select></div><div><label for="zip">ZIP code</label><input type="text" id="zip" name="zip" required inputmode="numeric"></div></div>
+      <div class="form-row"><div><label for="contact">Contact person</label><input type="text" id="contact" name="contact" required></div><div><label for="contact_title">Title <span class="opt">(optional)</span></label><input type="text" id="contact_title" name="contact_title"></div></div>
+      <div class="form-row three"><div><label for="phone">Phone</label><input type="tel" id="phone" name="phone" required></div><div><label for="cell">Cell <span class="opt">(optional)</span></label><input type="tel" id="cell" name="cell"></div><div><label for="fax">Fax <span class="opt">(optional)</span></label><input type="tel" id="fax" name="fax"></div></div>
+      <div class="form-row"><div><label for="email">Email</label><input type="email" id="email" name="email" required></div><div><label for="ein">Federal tax ID (EIN)</label><input type="text" id="ein" name="ein" required autocomplete="off" placeholder="12-3456789"></div></div>
+      <div class="form-row"><div><label for="nature">Nature of business</label><input type="text" id="nature" name="nature" required placeholder="For example: charter motorcoach service"></div><div><label for="duns">Dun &amp; Bradstreet number <span class="opt">(optional)</span></label><input type="text" id="duns" name="duns"></div></div>
+      <div><span class="label">Type of business</span><div class="checkbox-group radios"><label><input type="radio" name="business_type" value="Sole proprietorship" required> Sole proprietorship</label><label><input type="radio" name="business_type" value="General partnership" required> General partnership</label><label><input type="radio" name="business_type" value="C corporation" required> C corporation</label><label><input type="radio" name="business_type" value="S corporation" required> S corporation</label><label><input type="radio" name="business_type" value="Limited liability company" required> Limited liability company</label></div></div>
+      <div class="form-row three"><div><label for="state_inc">State of incorporation <span class="opt">(optional)</span></label><input type="text" id="state_inc" name="state_inc"></div><div><label for="established">Date established</label><input type="text" id="established" name="established" required placeholder="MM/YYYY"></div><div><label for="fleet_size">Fleet size <span class="opt">(optional)</span></label><input type="text" id="fleet_size" name="fleet_size" inputmode="numeric"></div></div>
+      <div><label for="years">Years in business <span class="opt">(optional)</span></label><input type="text" id="years" name="years" inputmode="numeric"></div>
+      </fieldset>
+
+      <fieldset class="apply-section"><legend><span class="apply-num">2</span> Owners, partners and guarantors</legend>
+      <p class="field-note">Add each owner, partner or guarantor, up to three.</p>
+      <h3 class="owner-h">Owner 1</h3>
+      <div class="form-row"><div><label for="o1_name">Full name</label><input type="text" id="o1_name" name="o1_name" required autocomplete="off"></div><div><label for="o1_title">Title</label><input type="text" id="o1_title" name="o1_title" required></div></div>
+      <div class="form-row three"><div><label for="o1_pct">% of ownership</label><input type="text" id="o1_pct" name="o1_pct" required inputmode="decimal"></div><div><label for="o1_since">Owner since (year) <span class="opt">(optional)</span></label><input type="text" id="o1_since" name="o1_since" inputmode="numeric"></div><div><label for="o1_phone">Home phone <span class="opt">(optional)</span></label><input type="tel" id="o1_phone" name="o1_phone"></div></div>
+      <div class="form-row"><div><label for="o1_address">Home address</label><input type="text" id="o1_address" name="o1_address" required autocomplete="off"></div><div><label for="o1_csz">City, state, ZIP</label><input type="text" id="o1_csz" name="o1_csz" required autocomplete="off"></div></div>
+      <div class="form-row three"><div><label for="o1_ssn">Social Security number</label><input type="text" id="o1_ssn" name="o1_ssn" required inputmode="numeric" autocomplete="off" placeholder="123-45-6789"></div><div><label for="o1_dob">Date of birth</label><input type="text" id="o1_dob" name="o1_dob" required autocomplete="off" placeholder="MM/DD/YYYY"></div><div><label for="o1_email">Email <span class="opt">(optional)</span></label><input type="email" id="o1_email" name="o1_email"></div></div>
+      <details class="more-owner"><summary>Add a second owner</summary><div class="form-row"><div><label for="o2_name">Full name <span class="opt">(optional)</span></label><input type="text" id="o2_name" name="o2_name" autocomplete="off"></div><div><label for="o2_title">Title <span class="opt">(optional)</span></label><input type="text" id="o2_title" name="o2_title"></div></div>
+      <div class="form-row three"><div><label for="o2_pct">% of ownership <span class="opt">(optional)</span></label><input type="text" id="o2_pct" name="o2_pct" inputmode="decimal"></div><div><label for="o2_since">Owner since (year) <span class="opt">(optional)</span></label><input type="text" id="o2_since" name="o2_since" inputmode="numeric"></div><div><label for="o2_phone">Home phone <span class="opt">(optional)</span></label><input type="tel" id="o2_phone" name="o2_phone"></div></div>
+      <div class="form-row"><div><label for="o2_address">Home address <span class="opt">(optional)</span></label><input type="text" id="o2_address" name="o2_address" autocomplete="off"></div><div><label for="o2_csz">City, state, ZIP <span class="opt">(optional)</span></label><input type="text" id="o2_csz" name="o2_csz" autocomplete="off"></div></div>
+      <div class="form-row three"><div><label for="o2_ssn">Social Security number <span class="opt">(optional)</span></label><input type="text" id="o2_ssn" name="o2_ssn" inputmode="numeric" autocomplete="off" placeholder="123-45-6789"></div><div><label for="o2_dob">Date of birth <span class="opt">(optional)</span></label><input type="text" id="o2_dob" name="o2_dob" autocomplete="off" placeholder="MM/DD/YYYY"></div><div><label for="o2_email">Email <span class="opt">(optional)</span></label><input type="email" id="o2_email" name="o2_email"></div></div></details>
+      <details class="more-owner"><summary>Add a third owner</summary><div class="form-row"><div><label for="o3_name">Full name <span class="opt">(optional)</span></label><input type="text" id="o3_name" name="o3_name" autocomplete="off"></div><div><label for="o3_title">Title <span class="opt">(optional)</span></label><input type="text" id="o3_title" name="o3_title"></div></div>
+      <div class="form-row three"><div><label for="o3_pct">% of ownership <span class="opt">(optional)</span></label><input type="text" id="o3_pct" name="o3_pct" inputmode="decimal"></div><div><label for="o3_since">Owner since (year) <span class="opt">(optional)</span></label><input type="text" id="o3_since" name="o3_since" inputmode="numeric"></div><div><label for="o3_phone">Home phone <span class="opt">(optional)</span></label><input type="tel" id="o3_phone" name="o3_phone"></div></div>
+      <div class="form-row"><div><label for="o3_address">Home address <span class="opt">(optional)</span></label><input type="text" id="o3_address" name="o3_address" autocomplete="off"></div><div><label for="o3_csz">City, state, ZIP <span class="opt">(optional)</span></label><input type="text" id="o3_csz" name="o3_csz" autocomplete="off"></div></div>
+      <div class="form-row three"><div><label for="o3_ssn">Social Security number <span class="opt">(optional)</span></label><input type="text" id="o3_ssn" name="o3_ssn" inputmode="numeric" autocomplete="off" placeholder="123-45-6789"></div><div><label for="o3_dob">Date of birth <span class="opt">(optional)</span></label><input type="text" id="o3_dob" name="o3_dob" autocomplete="off" placeholder="MM/DD/YYYY"></div><div><label for="o3_email">Email <span class="opt">(optional)</span></label><input type="email" id="o3_email" name="o3_email"></div></div></details>
+      </fieldset>
+
+      <fieldset class="apply-section"><legend><span class="apply-num">3</span> Bank</legend>
+      <div class="form-row"><div><label for="bank1_name">Bank name</label><input type="text" id="bank1_name" name="bank1_name" required></div><div><label for="bank1_accounts">Account number(s) <span class="opt">(optional)</span></label><input type="text" id="bank1_accounts" name="bank1_accounts" autocomplete="off"></div></div>
+      <div class="form-row"><div><label for="bank1_contact">Contact at the bank <span class="opt">(optional)</span></label><input type="text" id="bank1_contact" name="bank1_contact"></div><div><label for="bank1_phone">Bank phone <span class="opt">(optional)</span></label><input type="tel" id="bank1_phone" name="bank1_phone"></div></div>
+      <details class="more-owner"><summary>Add a second bank</summary>
+      <div class="form-row"><div><label for="bank2_name">Bank name <span class="opt">(optional)</span></label><input type="text" id="bank2_name" name="bank2_name"></div><div><label for="bank2_accounts">Account number(s) <span class="opt">(optional)</span></label><input type="text" id="bank2_accounts" name="bank2_accounts" autocomplete="off"></div></div>
+      <div class="form-row"><div><label for="bank2_contact">Contact at the bank <span class="opt">(optional)</span></label><input type="text" id="bank2_contact" name="bank2_contact"></div><div><label for="bank2_phone">Bank phone <span class="opt">(optional)</span></label><input type="tel" id="bank2_phone" name="bank2_phone"></div></div>
+      </details>
+      <div><label for="wants">What would you like to finance? <span class="opt">(optional)</span></label>
+      <textarea id="wants" name="wants" placeholder="For example: a 2017 MCI J4500, about $250,000"></textarea></div>
+      </fieldset>
+
+      <fieldset class="apply-section"><legend><span class="apply-num">4</span> Documents</legend>
+      <p class="field-note">PDFs or clear phone photos are fine. Files over about 3 MB may need to be emailed separately; we'll tell you if so.</p>
+      <div class="file-field"><label for="bank_statements">Last 3 months of business bank statements</label><p class="field-note">All pages of each statement. You can choose several files at once.</p><input type="file" id="bank_statements" name="bank_statements" accept=".pdf,.jpg,.jpeg,.png,.heic,.heif,.doc,.docx,.xls,.xlsx,.csv,.txt" multiple required></div>
+      <div class="file-field"><label for="overview">Company overview</label><p class="field-note">A short summary: company history, top customers, key contracts, and anything else that strengthens your request.</p><input type="file" id="overview" name="overview" accept=".pdf,.jpg,.jpeg,.png,.heic,.heif,.doc,.docx,.xls,.xlsx,.csv,.txt" multiple required></div>
+      <div class="file-field"><label for="photo_id">Government-issued photo ID</label><p class="field-note">Driver's license, state ID or passport for each person signing for the company.</p><input type="file" id="photo_id" name="photo_id" accept=".pdf,.jpg,.jpeg,.png,.heic,.heif,.doc,.docx,.xls,.xlsx,.csv,.txt" multiple required></div>
+      <div class="file-field"><label for="fleet_list">Fleet list and debt schedule <span class="opt">(optional)</span></label><p class="field-note">Vehicles you own, and for financed or leased units: lienholder, balances, payment, term and start date.</p><input type="file" id="fleet_list" name="fleet_list" accept=".pdf,.jpg,.jpeg,.png,.heic,.heif,.doc,.docx,.xls,.xlsx,.csv,.txt" multiple></div>
+      </fieldset>
+
+      <fieldset class="apply-section"><legend><span class="apply-num">5</span> Sign</legend>
+      <p class="certify">The undersigned certifies that the above information given for credit purposes is true and correct and authorizes Charabanc LLC, its assigns or designees including any lender reviewing this application for credit, and any credit bureau or investigative agency to investigate the references, statements or other data listed or accompanying this application. The undersigned authorizes all parties contacted to release credit and financial information requested, including personal information as a part of said investigation.</p>
+      <label class="agree"><input type="checkbox" name="agree" value="yes" required> I agree, and typing my name below is my signature.</label>
+      <div class="form-row"><div><label for="sign_name">Your full name (signature)</label><input type="text" id="sign_name" name="sign_name" required autocomplete="name"></div><div><label for="sign_title">Your title <span class="opt">(optional)</span></label><input type="text" id="sign_title" name="sign_title"></div></div>
+      </fieldset>
+
+      <button type="submit" class="btn btn-primary">Submit application</button>
+      <p class="field-note">Your application is sent over a secure connection directly to our credit team and isn't stored on this website.</p>
+    </form>
+
+    <div class="other-forms">
+      <h2>Other forms</h2>
+      <p class="group-note">Larger requests use full financials: guarantors also complete a Personal Financial Statement, sent with business tax returns and financial statements. Churches use the church application.</p>
+      <div class="resource-cards">
+        <a class="resource-card" href="assets/resources/Personal-Financial-Statement.pdf" download>
             <span class="rhead">
               <span class="ricon">PDF</span>
               <span class="rtext">
                 <span class="rname">Personal Financial Statement Form</span>
-                <span class="rmeta">PDF &middot; required for guarantors</span>
+                <span class="rmeta">PDF &middot; for guarantors</span>
               </span>
             </span>
             <span class="rdl">Download</span>
           </a>
-        </div>
-      </div>
-      <div class="resource-group">
-        <h2>Application Only</h2>
-        <p class="group-note">A streamlined path: credit application with bank statements and a company overview.</p>
-        <div class="resource-cards">
-          <a class="resource-card" href="assets/resources/Credit-App-Application-Only.pdf" download>
-            <span class="rhead">
-              <span class="ricon">PDF</span>
-              <span class="rtext">
-                <span class="rname">Credit App &ndash; Application Only</span>
-                <span class="rmeta">PDF &middot; cover sheet + application</span>
-              </span>
-            </span>
-            <span class="rdl">Download</span>
-          </a>
-        </div>
-      </div>
-      <div class="resource-group">
-        <h2>Specialized Application</h2>
-        <p class="group-note">For houses of worship and religious organizations.</p>
-        <div class="resource-cards">
-          <a class="resource-card" href="assets/resources/Church-Application.pdf" download>
+        <a class="resource-card" href="assets/resources/Church-Application.pdf" download>
             <span class="rhead">
               <span class="ricon">PDF</span>
               <span class="rtext">
@@ -139,10 +168,9 @@
             </span>
             <span class="rdl">Download</span>
           </a>
-        </div>
       </div>
+      <p class="submit-note">Send completed forms to <strong><a href="mailto:credit@charabancfinancial.com">credit@charabancfinancial.com</a></strong> or fax them to <strong>706-460-5232</strong>. Prefer paper for the credit application too? <a href="assets/resources/Credit-App-Application-Only.pdf" download>Download the PDF</a>.</p>
     </div>
-    <p class="submit-note">Completed forms can be submitted by fax to <strong>706-460-5232</strong> or by email to <strong><a href="mailto:info@charabancfinancial.com">info@CharabancFinancial.com</a></strong>.</p>
   </div>
 </section>
 <footer>

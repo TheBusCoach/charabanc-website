@@ -961,7 +961,7 @@ BUS_STATS = [
 ]
 
 APPLY_STEPS = [
-    ("Apply", 'Download a <a href="resources.html">credit application</a>. Smaller requests can go application-only: the application, recent bank statements, and a short company overview.'),
+    ("Apply", 'Fill out our <a href="resources.html">online credit application</a>. Smaller requests can go application-only: the application, recent bank statements, and a short company overview.'),
     ("Get a Decision", "Application-only requests up to $750,000 can be approved within a few hours. Larger deals are structured with full financials."),
     ("Hit the Road", "We structure payments around your calendar, including seasonal skips and 90-day deferred payment options."),
 ]
@@ -1055,7 +1055,7 @@ mc_body = (
     + section(mc_faq_html, "Questions", "Motorcoach Financing FAQ", alt=True)
     + cta_band("Ready to Finance Your Next Coach?",
                "Send us an application or give us a call. We&rsquo;ll lay out your options, usually within hours.",
-               ("Download a Credit Application", "resources.html"), ("Contact Us", "contact.html"))
+               ("Apply Online", "resources.html"), ("Contact Us", "contact.html"))
 )
 write("motorcoach-financing.html", page(
     "Motorcoach & Charter Bus Financing",
@@ -1193,7 +1193,7 @@ ub_body = (
     + section(ub_faq_html, "Questions", "Used Bus Financing FAQ", alt=True)
     + cta_band("Found the Right Used Coach?",
                "Send us an application or give us a call. We&rsquo;ll lay out your options, usually within hours.",
-               ("Download a Credit Application", "resources.html"), ("Contact Us", "contact.html"))
+               ("Apply Online", "resources.html"), ("Contact Us", "contact.html"))
 )
 write("used-bus-financing.html", page(
     "Used Bus & Motorcoach Financing",
@@ -1270,7 +1270,7 @@ su_body = (
     + section(su_faq_html, "Questions", "Start-Up Charter Financing FAQ", alt=True)
     + cta_band("Ready to Get Your Company on the Road?",
                "Send us an application or give us a call. We&rsquo;ll lay out your options, usually within hours.",
-               ("Download a Credit Application", "resources.html"), ("Contact Us", "contact.html"))
+               ("Apply Online", "resources.html"), ("Contact Us", "contact.html"))
 )
 write("startup-charter-bus-financing.html", page(
     "Start-Up Charter Bus Company Financing",
@@ -1349,7 +1349,7 @@ sc_body = (
     + section(sc_faq_html, "Questions", "Shuttle &amp; Cutaway Bus Financing FAQ", alt=True)
     + cta_band("Ready to Finance Your Next Shuttle?",
                "Send us an application or give us a call. We&rsquo;ll lay out your options, usually within hours.",
-               ("Download a Credit Application", "resources.html"), ("Contact Us", "contact.html"))
+               ("Apply Online", "resources.html"), ("Contact Us", "contact.html"))
 )
 write("shuttle-cutaway-bus-financing.html", page(
     "Shuttle & Cutaway Bus Financing",
@@ -1429,7 +1429,7 @@ sb_body = (
     + section(sb_faq_html, "Questions", "School Bus Financing FAQ", alt=True)
     + cta_band("Ready to Finance Your Next School Bus?",
                "Send us an application or give us a call. We&rsquo;ll lay out your options, usually within hours.",
-               ("Download a Credit Application", "resources.html"), ("Contact Us", "contact.html"))
+               ("Apply Online", "resources.html"), ("Contact Us", "contact.html"))
 )
 write("school-bus-financing.html", page(
     "School Bus Financing",
@@ -1499,7 +1499,7 @@ tt_body = (
     + section(tt_faq_html, "Questions", "Tow Truck Financing FAQ", alt=True)
     + cta_band("Ready to Finance Your Next Tow Truck?",
                "Send us an application or give us a call. We&rsquo;ll lay out your options.",
-               ("Download a Credit Application", "resources.html"), ("Contact Us", "contact.html"))
+               ("Apply Online", "resources.html"), ("Contact Us", "contact.html"))
 )
 write("tow-truck-financing.html", page(
     "Tow Truck Financing",
@@ -1579,7 +1579,7 @@ tl_body = (
     + section(tl_faq_html, "Questions", "TRAC Lease vs. Loan FAQ")
     + cta_band("Ready to Compare Your Options?",
                "Send us an application or give us a call. We&rsquo;ll lay out the numbers side by side.",
-               ("Download a Credit Application", "resources.html"), ("Contact Us", "contact.html"))
+               ("Apply Online", "resources.html"), ("Contact Us", "contact.html"))
 )
 write("trac-lease-vs-loan.html", page(
     "TRAC Lease vs. Loan",
@@ -1642,7 +1642,7 @@ mr_body = (
     + section(mr_faq_html, "Questions", "Motorcoach & Bus Refinancing FAQ", alt=True)
     + cta_band("Ready to Refinance What You Already Own?",
                "Send us an application or give us a call. We&rsquo;ll lay out your options.",
-               ("Download a Credit Application", "resources.html"), ("Contact Us", "contact.html"))
+               ("Apply Online", "resources.html"), ("Contact Us", "contact.html"))
 )
 write("motorcoach-refinancing.html", page(
     "Motorcoach & Bus Refinancing",
@@ -1664,42 +1664,133 @@ def resource_card(name, meta, href):
             <span class="rdl">Download</span>
           </a>"""
 
+APPLY_ACTION = "https://docs.charabancfinancial.com/charabanc/apply"   # render_deploy charabanc_apply.py (Alex 12/11)
+STATES = ("AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND "
+          "OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY").split()
+FILE_TYPES = ".pdf,.jpg,.jpeg,.png,.heic,.heif,.doc,.docx,.xls,.xlsx,.csv,.txt"
+
+
+def _f(name, label, req=True, typ="text", extra=""):
+    opt = "" if req else ' <span class="opt">(optional)</span>'
+    return (f'<div><label for="{name}">{label}{opt}</label>'
+            f'<input type="{typ}" id="{name}" name="{name}"{" required" if req else ""}{extra}></div>')
+
+
+def _state(name, label):
+    opts = "".join(f"<option>{st}</option>" for st in STATES)
+    return (f'<div><label for="{name}">{label}</label><select id="{name}" name="{name}" required>'
+            f'<option value="">Choose</option>{opts}</select></div>')
+
+
+def _owner(n, req):
+    o = f"o{n}_"
+    return f"""<div class="form-row">{_f(o+"name", "Full name", req, extra=' autocomplete="off"')}{_f(o+"title", "Title", req)}</div>
+      <div class="form-row three">{_f(o+"pct", "% of ownership", req, extra=' inputmode="decimal"')}{_f(o+"since", "Owner since (year)", False, extra=' inputmode="numeric"')}{_f(o+"phone", "Home phone", False, "tel")}</div>
+      <div class="form-row">{_f(o+"address", "Home address", req, extra=' autocomplete="off"')}{_f(o+"csz", "City, state, ZIP", req, extra=' autocomplete="off"')}</div>
+      <div class="form-row three">{_f(o+"ssn", "Social Security number", req, extra=' inputmode="numeric" autocomplete="off" placeholder="123-45-6789"')}{_f(o+"dob", "Date of birth", req, extra=' autocomplete="off" placeholder="MM/DD/YYYY"')}{_f(o+"email", "Email", False, "email")}</div>"""
+
+
+def _file(name, label, note, req=True, multiple=False):
+    opt = "" if req else ' <span class="opt">(optional)</span>'
+    return (f'<div class="file-field"><label for="{name}">{label}{opt}</label><p class="field-note">{note}</p>'
+            f'<input type="file" id="{name}" name="{name}" accept="{FILE_TYPES}"{" multiple" if multiple else ""}'
+            f'{" required" if req else ""}></div>')
+
+
+btypes = "".join(f'<label><input type="radio" name="business_type" value="{t}" required> {t}</label>'
+                 for t in ("Sole proprietorship", "General partnership", "C corporation", "S corporation",
+                           "Limited liability company"))
+
 resources_body = page_header(
-    "Download our PDF Forms", "Resources",
-    "Credit applications and financial statement forms. Each credit application includes a cover sheet listing everything to send with it.",
+    "Apply", "Apply for Financing",
+    "Fill out our credit application and upload your documents. It takes about 10 minutes, and it goes straight to our credit team.",
 ) + f"""
 <section class="block">
-  <div class="wrap">
-    <div class="resource-groups">
-      <div class="resource-group">
-        <h2>Full Financials</h2>
-        <p class="group-note">Credit application with business tax returns and financial statements.</p>
-        <div class="resource-cards">
-          {resource_card("Credit App &ndash; Full Financials", "PDF &middot; cover sheet + application", "assets/resources/Credit-App-Full-Financials.pdf")}
-          {resource_card("Personal Financial Statement Form", "PDF &middot; required for guarantors", "assets/resources/Personal-Financial-Statement.pdf")}
-        </div>
+  <div class="wrap apply-wrap">
+    <form class="contact-form apply-form" method="POST" action="{APPLY_ACTION}" enctype="multipart/form-data">
+      <p class="hp-field"><label>Don't fill this out: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
+      <fieldset class="apply-section"><legend><span class="apply-num">1</span> Your company</legend>
+      <div class="form-row">{_f("company", "Company name")}{_f("dba", "DBA (doing business as)", False)}</div>
+      {_f("address", "Company address")}
+      <div class="form-row three">{_f("city", "City")}{_state("state", "State")}{_f("zip", "ZIP code", extra=' inputmode="numeric"')}</div>
+      <div class="form-row">{_f("contact", "Contact person")}{_f("contact_title", "Title", False)}</div>
+      <div class="form-row three">{_f("phone", "Phone", typ="tel")}{_f("cell", "Cell", False, "tel")}{_f("fax", "Fax", False, "tel")}</div>
+      <div class="form-row">{_f("email", "Email", typ="email")}{_f("ein", "Federal tax ID (EIN)", extra=' autocomplete="off" placeholder="12-3456789"')}</div>
+      <div class="form-row">{_f("nature", "Nature of business", extra=' placeholder="For example: charter motorcoach service"')}{_f("duns", "Dun &amp; Bradstreet number", False)}</div>
+      <div><span class="label">Type of business</span><div class="checkbox-group radios">{btypes}</div></div>
+      <div class="form-row three">{_f("state_inc", "State of incorporation", False)}{_f("established", "Date established", extra=' placeholder="MM/YYYY"')}{_f("fleet_size", "Fleet size", False, extra=' inputmode="numeric"')}</div>
+      {_f("years", "Years in business", False, extra=' inputmode="numeric"')}
+      </fieldset>
+
+      <fieldset class="apply-section"><legend><span class="apply-num">2</span> Owners, partners and guarantors</legend>
+      <p class="field-note">Add each owner, partner or guarantor, up to three.</p>
+      <h3 class="owner-h">Owner 1</h3>
+      {_owner(1, True)}
+      <details class="more-owner"><summary>Add a second owner</summary>{_owner(2, False)}</details>
+      <details class="more-owner"><summary>Add a third owner</summary>{_owner(3, False)}</details>
+      </fieldset>
+
+      <fieldset class="apply-section"><legend><span class="apply-num">3</span> Bank</legend>
+      <div class="form-row">{_f("bank1_name", "Bank name")}{_f("bank1_accounts", "Account number(s)", False, extra=' autocomplete="off"')}</div>
+      <div class="form-row">{_f("bank1_contact", "Contact at the bank", False)}{_f("bank1_phone", "Bank phone", False, "tel")}</div>
+      <details class="more-owner"><summary>Add a second bank</summary>
+      <div class="form-row">{_f("bank2_name", "Bank name", False)}{_f("bank2_accounts", "Account number(s)", False, extra=' autocomplete="off"')}</div>
+      <div class="form-row">{_f("bank2_contact", "Contact at the bank", False)}{_f("bank2_phone", "Bank phone", False, "tel")}</div>
+      </details>
+      <div><label for="wants">What would you like to finance? <span class="opt">(optional)</span></label>
+      <textarea id="wants" name="wants" placeholder="For example: a 2017 MCI J4500, about $250,000"></textarea></div>
+      </fieldset>
+
+      <fieldset class="apply-section"><legend><span class="apply-num">4</span> Documents</legend>
+      <p class="field-note">PDFs or clear phone photos are fine. Files over about 3 MB may need to be emailed separately; we'll tell you if so.</p>
+      {_file("bank_statements", "Last 3 months of business bank statements", "All pages of each statement. You can choose several files at once.", multiple=True)}
+      {_file("overview", "Company overview", "A short summary: company history, top customers, key contracts, and anything else that strengthens your request.", multiple=True)}
+      {_file("photo_id", "Government-issued photo ID", "Driver's license, state ID or passport for each person signing for the company.", multiple=True)}
+      {_file("fleet_list", "Fleet list and debt schedule", "Vehicles you own, and for financed or leased units: lienholder, balances, payment, term and start date.", req=False, multiple=True)}
+      </fieldset>
+
+      <fieldset class="apply-section"><legend><span class="apply-num">5</span> Sign</legend>
+      <p class="certify">The undersigned certifies that the above information given for credit purposes is true and correct and authorizes Charabanc LLC, its assigns or designees including any lender reviewing this application for credit, and any credit bureau or investigative agency to investigate the references, statements or other data listed or accompanying this application. The undersigned authorizes all parties contacted to release credit and financial information requested, including personal information as a part of said investigation.</p>
+      <label class="agree"><input type="checkbox" name="agree" value="yes" required> I agree, and typing my name below is my signature.</label>
+      <div class="form-row">{_f("sign_name", "Your full name (signature)", extra=' autocomplete="name"')}{_f("sign_title", "Your title", False)}</div>
+      </fieldset>
+
+      <button type="submit" class="btn btn-primary">Submit application</button>
+      <p class="field-note">Your application is sent over a secure connection directly to our credit team and isn't stored on this website.</p>
+    </form>
+
+    <div class="other-forms">
+      <h2>Other forms</h2>
+      <p class="group-note">Larger requests use full financials: guarantors also complete a Personal Financial Statement, sent with business tax returns and financial statements. Churches use the church application.</p>
+      <div class="resource-cards">
+        {resource_card("Personal Financial Statement Form", "PDF &middot; for guarantors", "assets/resources/Personal-Financial-Statement.pdf")}
+        {resource_card("Church Application Form", "PDF &middot; houses of worship", "assets/resources/Church-Application.pdf")}
       </div>
-      <div class="resource-group">
-        <h2>Application Only</h2>
-        <p class="group-note">A streamlined path: credit application with bank statements and a company overview.</p>
-        <div class="resource-cards">
-          {resource_card("Credit App &ndash; Application Only", "PDF &middot; cover sheet + application", "assets/resources/Credit-App-Application-Only.pdf")}
-        </div>
-      </div>
-      <div class="resource-group">
-        <h2>Specialized Application</h2>
-        <p class="group-note">For houses of worship and religious organizations.</p>
-        <div class="resource-cards">
-          {resource_card("Church Application Form", "PDF &middot; houses of worship", "assets/resources/Church-Application.pdf")}
-        </div>
-      </div>
+      <p class="submit-note">Send completed forms to <strong><a href="mailto:credit@charabancfinancial.com">credit@charabancfinancial.com</a></strong> or fax them to <strong>706-460-5232</strong>. Prefer paper for the credit application too? <a href="assets/resources/Credit-App-Application-Only.pdf" download>Download the PDF</a>.</p>
     </div>
-    <p class="submit-note">Completed forms can be submitted by fax to <strong>706-460-5232</strong> or by email to <strong><a href="mailto:info@charabancfinancial.com">info@CharabancFinancial.com</a></strong>.</p>
   </div>
 </section>"""
 write("resources.html", page(
-    "Credit Applications & Forms", "Download Charabanc Financial credit applications: full financials, application only, personal financial statement, and a church application for houses of worship.",
+    "Apply for Financing", "Apply online for motorcoach, bus and equipment financing with Charabanc Financial: a short credit application with document upload, plus the personal financial statement and church application.",
     "resources.html", resources_body
+))
+
+# ============================================================ APPLICATION RECEIVED
+received_body = page_header(
+    "Application Received", "Thank You",
+    "Your credit application and documents are with our credit team. We'll be in touch soon.",
+) + """
+<section class="block">
+  <div class="wrap prose" style="text-align:center;">
+    <div id="more" class="more-note"><p><strong>One or more of your files was too large to send with the application.</strong> Please email them to <a href="mailto:credit@charabancfinancial.com">credit@charabancfinancial.com</a> and we'll add them to your file.</p></div>
+    <p>Questions in the meantime? Call 706-460-5231 or email <a href="mailto:credit@charabancfinancial.com">credit@charabancfinancial.com</a>.</p>
+    <p><a class="btn btn-primary" href="index.html">Back to Home</a></p>
+  </div>
+</section>"""
+write("application-received.html", page(
+    "Application Received", "Your credit application has been sent to Charabanc Financial.",
+    "", received_body
 ))
 
 # ============================================================ CONTACT
@@ -1787,7 +1878,7 @@ SITEMAP_PAGES = [
     "audio-video.html", "professional-firms.html", "capital-markets.html",
     "resources.html", "contact.html",
 ]  # thank-you.html deliberately excluded — a form-confirmation page, not a search destination
-ALL_PAGES = SITEMAP_PAGES + ["thank-you.html"]  # for redirects — thank-you still needs a clean URL
+ALL_PAGES = SITEMAP_PAGES + ["thank-you.html", "application-received.html"]  # for redirects — thank-you still needs a clean URL
 
 def build_sitemap():
     # Extensionless URLs, matching the canonical tag on every page and the
