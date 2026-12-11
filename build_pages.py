@@ -1762,8 +1762,9 @@ resources_body = page_header(
 
     <div class="other-forms">
       <h2>Other forms</h2>
-      <p class="group-note">Larger requests use full financials: guarantors also complete a Personal Financial Statement, sent with business tax returns and financial statements. Churches use the church application.</p>
+      <p class="group-note">Larger requests use the Full Financials application: guarantors also complete a Personal Financial Statement, sent with business tax returns and financial statements. Churches use the church application.</p>
       <div class="resource-cards">
+        {resource_card("Credit App &ndash; Full Financials", "PDF &middot; cover sheet + application", "assets/resources/Credit-App-Full-Financials.pdf")}
         {resource_card("Personal Financial Statement Form", "PDF &middot; for guarantors", "assets/resources/Personal-Financial-Statement.pdf")}
         {resource_card("Church Application Form", "PDF &middot; houses of worship", "assets/resources/Church-Application.pdf")}
       </div>
