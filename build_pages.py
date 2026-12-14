@@ -57,6 +57,7 @@ NAV = [
         ("Tow Truck Financing", "tow-truck-financing.html"),
         ("TRAC Lease vs. Loan", "trac-lease-vs-loan.html"),
         ("Motorcoach Refinancing", "motorcoach-refinancing.html"),
+        ("Limo & Party Bus Financing", "limo-party-bus-financing.html"),
         ("Construction / Forestry", "construction-forestry.html"),
         ("Manufacturing / Printing", "manufacturing-printing.html"),
         ("Audio / Video", "audio-video.html"),
@@ -787,11 +788,11 @@ industry_page(
     "transportation.html", "Transportation Financing", "$750,000",
     "CHARABANC's transportation financing is fast, affordable and reputable. Our streamlined process can approve application-only requests of up to $750,000 within a few hours, and we finance much larger deals with full financials.",
     ["Motor Coaches", "Dump &amp; Hauling Trucks", "Cutaway Buses", "Transit Buses", "Paratransit Buses",
-     "Delivery &amp; Box Trucks", "Food &amp; Catering Trucks", "Crane Trucks", "School Buses", "Specialty Trucks"],
+     "Delivery &amp; Box Trucks", "Food &amp; Catering Trucks", "Crane Trucks", "School Buses", "Limo &amp; Party Buses", "Specialty Trucks"],
     seo_title="Bus & Commercial Truck Financing",
     seo_desc="Motorcoach, cutaway, transit, school bus and specialty truck financing. App-only approvals to $750K in hours; larger deals with full financials.",
     extra_html="""<h2>Specialized Bus Financing</h2>
-      <p>Buses are where Charabanc started, and they remain the core of what we do. See our dedicated pages for <a href="motorcoach-financing.html">motorcoach financing</a> for charter and tour operators, <a href="used-bus-financing.html">used bus financing</a> for pre-owned coaches and buses, <a href="church-bus-financing.html">church bus financing</a> for houses of worship, <a href="startup-charter-bus-financing.html">start-up charter bus financing</a> for new operators buying their first coach, <a href="shuttle-cutaway-bus-financing.html">shuttle &amp; cutaway bus financing</a> for hotel, senior living, daycare and airport routes, and <a href="school-bus-financing.html">school bus financing</a> for school districts, private schools and student transportation contractors.</p>
+      <p>Buses are where Charabanc started, and they remain the core of what we do. See our dedicated pages for <a href="motorcoach-financing.html">motorcoach financing</a> for charter and tour operators, <a href="used-bus-financing.html">used bus financing</a> for pre-owned coaches and buses, <a href="church-bus-financing.html">church bus financing</a> for houses of worship, <a href="startup-charter-bus-financing.html">start-up charter bus financing</a> for new operators buying their first coach, <a href="shuttle-cutaway-bus-financing.html">shuttle &amp; cutaway bus financing</a> for hotel, senior living, daycare and airport routes, <a href="school-bus-financing.html">school bus financing</a> for school districts, private schools and student transportation contractors, and <a href="limo-party-bus-financing.html">limo &amp; party bus financing</a> for limousine companies and party bus operators.</p>
       <h2>Tow Truck Financing</h2>
       <p>We also finance commercial tow trucks, wreckers and rollbacks. See our <a href="tow-truck-financing.html">tow truck financing</a> page.</p>
       <h2>Loan or TRAC Lease?</h2>
@@ -1651,6 +1652,84 @@ write("motorcoach-refinancing.html", page(
     extra_head=mr_faq_ld + breadcrumb_ld([("Industries", "industries.html"), ("Transportation", "transportation.html"), ("Motorcoach Refinancing", "motorcoach-refinancing.html")]),
 ))
 
+# ---------- Limo bus & party bus financing (draft 2026-12-14) ----------
+# Targets "limo bus financing" / "party bus financing" searches from
+# limousine companies and party bus operators -- a vehicle category named
+# in competitor lender guides (Crestmont Capital, TopMark Funding) but not
+# previously covered on this site, and distinct from the charter/tour,
+# church, daily-route-shuttle, start-up, and school segments already built
+# as dedicated pages. Every claim reused from existing site copy: A+ to C
+# credit, 100% financing, 90-day deferred payment options, seasonal payment
+# options, the $750K app-only path, The Bus Coach affiliate, and the
+# TRAC-vs-loan comparison on the motorcoach page. The buyer-segment framing
+# (limousine companies, party bus operators, wedding/prom/corporate event
+# transportation) is new wording for the site, like the buyer-segment lists
+# on the shuttle/cutaway and school bus pages, and is flagged for Alex to
+# confirm Charabanc wants to target this market before merge.
+lp_faqs = [
+    ("Do you finance limo buses and party buses?",
+     "Yes. We finance new and used limo buses and party buses, from a single unit to a full fleet order."),
+    ("What kinds of operators do you finance?",
+     "Limousine companies, party bus operators, and transportation companies running wedding, prom, and corporate event routes."),
+    ("Can my payments follow my event season?",
+     "Yes. Seasonal payment structures let operators with seasonal demand skip up to three consecutive payments each year, and 90-day deferred payment options are also available."),
+    ("What credit do I need to finance a limo bus or party bus?",
+     "We work across a wide credit window, from A+ to C, and can underwrite start-up operators who have good personal credit."),
+    ("Loan or TRAC lease: which is better for a limo or party bus fleet?",
+     'It depends on your tax position and how long you plan to run the vehicle. A loan builds equity from day one; a TRAC lease sets a residual value up front, which usually means a lower monthly payment. See the side-by-side comparison on our <a href="trac-lease-vs-loan.html">TRAC lease vs. loan</a> page, and confirm tax treatment with your accountant.'),
+    ("What do I need to apply?",
+     'Smaller requests can go application-only: a credit application, recent bank statements, and a short company overview. Larger requests use our full-financials application. Both are on our <a href="resources.html">Resources page</a>.'),
+    ("Can I get approved before I pick a vehicle?",
+     "Yes. Apply first and you can shop knowing what you can finance. Our affiliate, The Bus Coach, buys, sells, and consigns pre-owned motorcoaches and buses if you are still looking for the right unit."),
+]
+lp_faq_html, lp_faq_ld = faq_block(lp_faqs)
+
+lp_body = (
+    lp_hero("Limo &amp; Party Bus Financing", "For Limo &amp; Party Bus Operators",
+            'Limo Bus &amp; Party Bus Financing <span class="accent">for Every Event.</span>',
+            "Financing for new and used limo buses and party buses, from a single unit to a full fleet order. We work across a wide credit window and can structure payments around your event calendar.",
+            ("Start Your Application", "resources.html"), ("Talk to Us", "contact.html"))
+    + stat_strip(BUS_STATS)
+    + section(
+        '<p class="lp-intro">Limo buses and party buses keep prom, wedding, and corporate event seasons moving, and Charabanc has financed buses since 2002. Our team includes people with decades in the bus and motorcoach market, so we know how to structure a payment that fits an event-driven business.</p>\n    '
+        + reasons([
+            ("Built for Event-Driven Fleets", "New and used units for limousine companies and party bus operators, not just charter and tour coaches.",
+             ["New and used limo &amp; party buses", "Single units or full fleet orders", "A+ to C credit considered"]),
+            ("Payments That Fit Your Season", "Structures built around prom, wedding, and holiday peaks.",
+             ["100% financing available", "90-day deferred payment options", "Seasonal payment options for seasonal demand"]),
+            ("Loan or Lease", "Pick the structure that fits your tax position and plans for the vehicle.",
+             ["Equipment loans", "TRAC, capital &amp; operating leases", "Start-up underwriting with good credit"]),
+        ]),
+        "Why Charabanc", "Financing Built for Limo &amp; Party Bus Operators")
+    + section(
+        finance_tiles([
+            ("Limousine Companies", "Corporate &amp; personal car service"), ("Party Bus Operators", "Nightlife &amp; event transportation"),
+            ("Wedding &amp; Prom Transportation", "Seasonal peak demand"), ("Corporate Event Transportation", "Group &amp; executive transport"),
+            ("New &amp; Used Units", "Single unit or fleet orders"), ("Fleet Additions", "Add or replace multiple units"),
+            ("Refinancing", "Vehicles you already own"),
+        ])
+        + '''
+    <div class="callout">
+      <div>
+        <h3>Need a limo bus or party bus?</h3>
+        <p>Our affiliate, The Bus Coach, buys, sells, and consigns pre-owned motorcoaches and buses. We can have financing lined up before you pick a unit.</p>
+      </div>
+      <a class="btn btn-ghost" href="https://thebuscoach.com">Browse The Bus Coach</a>
+    </div>''',
+        "What We Finance", "Limo &amp; Party Buses for Every Event", alt=True)
+    + section(steps(APPLY_STEPS), "How It Works", "Three Steps to Your Next Vehicle")
+    + section(lp_faq_html, "Questions", "Limo Bus &amp; Party Bus Financing FAQ", alt=True)
+    + cta_band("Ready to Finance Your Next Limo Bus or Party Bus?",
+               "Send us an application or give us a call. We&rsquo;ll lay out your options, usually within hours.",
+               ("Apply Online", "resources.html"), ("Contact Us", "contact.html"))
+)
+write("limo-party-bus-financing.html", page(
+    "Limo & Party Bus Financing",
+    "Financing for limo buses and party buses: limousine companies, party bus operators, and wedding, prom and corporate event transportation. New and used, app-only approvals to $750K in hours.",
+    "industries.html", lp_body,
+    extra_head=lp_faq_ld + breadcrumb_ld([("Industries", "industries.html"), ("Transportation", "transportation.html"), ("Limo & Party Bus Financing", "limo-party-bus-financing.html")]),
+))
+
 # ============================================================ RESOURCES
 def resource_card(name, meta, href):
     return f"""<a class="resource-card" href="{href}" download>
@@ -1875,7 +1954,7 @@ write("thank-you.html", page(
 SITEMAP_PAGES = [
     "index.html", "about.html", "testimonials.html", "services.html",
     "commercial-financing.html", "corporate-services.html", "industries.html",
-    "transportation.html", "motorcoach-financing.html", "church-bus-financing.html", "used-bus-financing.html", "startup-charter-bus-financing.html", "shuttle-cutaway-bus-financing.html", "school-bus-financing.html", "tow-truck-financing.html", "trac-lease-vs-loan.html", "motorcoach-refinancing.html", "construction-forestry.html", "manufacturing-printing.html",
+    "transportation.html", "motorcoach-financing.html", "church-bus-financing.html", "used-bus-financing.html", "startup-charter-bus-financing.html", "shuttle-cutaway-bus-financing.html", "school-bus-financing.html", "tow-truck-financing.html", "trac-lease-vs-loan.html", "motorcoach-refinancing.html", "limo-party-bus-financing.html", "construction-forestry.html", "manufacturing-printing.html",
     "audio-video.html", "professional-firms.html", "capital-markets.html",
     "resources.html", "contact.html",
 ]  # thank-you.html deliberately excluded — a form-confirmation page, not a search destination
