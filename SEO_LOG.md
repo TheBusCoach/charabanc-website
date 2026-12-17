@@ -1,5 +1,55 @@
 # Charabanc Financial — SEO Log
 
+## 2026-12-14 — New landing page: Limo Bus & Party Bus Financing
+
+**What changed:** Added `/limo-party-bus-financing` using the existing landing-page
+building blocks (`lp_hero`, `stat_strip`, `reasons`, `finance_tiles`, `steps`,
+`faq_block`, `cta_band`), targeting "limo bus financing" / "party bus financing"
+searches from limousine companies and party bus operators. Added "Limo & Party Buses"
+to the Transportation page's equipment tag list, a new sentence in its "Specialized
+Bus Financing" cross-link paragraph, the Industries nav dropdown, `sitemap.xml`, and
+`_redirects`. FAQPage + BreadcrumbList JSON-LD included, consistent with the other
+landing pages.
+
+**Why:** Last week's log noted backlog item #4 (more landing pages) was fully shipped
+and the next pick would need either an Alex/Mike/Steven unblock or a fresh idea from
+competitor/keyword research. A web search of competitor bus-finance lenders (Crestmont
+Capital, TopMark Funding) showed "limo bus financing" and "party bus financing" are
+established, separately-marketed keyword categories — distinct from the charter/tour,
+church, daily-route-shuttle, start-up-charter, and school segments Charabanc's existing
+pages already target — and not mentioned anywhere on this site before now, so it's new
+coverage rather than a duplicate of an existing page.
+
+**All claims reused from existing site copy:** 100% financing available, 90-day
+deferred payment options, seasonal payment options, A+ to C credit window, start-up
+underwriting, $750K application-only path, new/used vehicles, TRAC-vs-loan comparison
+(linked to the dedicated comparison page), and The Bus Coach affiliate callout — the
+same generic "buys, sells, and consigns pre-owned motorcoaches and buses" wording used
+on every other bus sub-type page, not a specific claim about limo/party bus inventory.
+No new rates, terms, approval stats, lender claims, or client names were introduced.
+
+**Needs Alex:** this is a new vehicle/market category for the site (unlike shuttle/
+cutaway or school bus, which generalized facts already stated elsewhere on the site,
+nothing previously said Charabanc finances limo or party buses). Please confirm before
+merging that this is a market Charabanc actually wants to target, and that the buyer-
+segment framing (limousine companies, party bus operators, wedding/prom/corporate event
+transportation) is accurate.
+
+**Validated:** JSON-LD parses on every page, exactly one `<h1>` per page, no broken
+internal `.html` links (checked site-wide), new page's title is 48 characters with the
+" | Charabanc Financial" suffix. Screenshotted the new page (desktop 1440px and mobile
+390px) and the updated Transportation page — layout matches the other landing pages,
+large font scale preserved.
+
+**What's next:** Items still blocked on Alex/Mike/Steven or external access: Search
+Console sitemap/indexing status and baseline pull, Google Business Profile address fix
++ directory citation cleanup, expanding the thin industry pages with real detail, and
+the footer "Equipment Inventory" link decision. If Alex confirms the limo/party bus
+market is a good fit, a future week could add it to the home/Industries "Specialized
+Bus Financing" card grid (currently a fixed 6 cards from the original page set — tow
+truck, TRAC lease vs. loan, and motorcoach refinancing aren't in that grid either, so
+this follows existing precedent rather than a gap specific to this page).
+
 ## 2026-12-07 — Title-tag length cleanup (motorcoach + manufacturing/printing)
 
 **What changed:** Shortened the two page titles flagged over the ~60-character
