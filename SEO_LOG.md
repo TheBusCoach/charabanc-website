@@ -1,5 +1,45 @@
 # Charabanc Financial — SEO Log
 
+## 2026-12-21 — Fix: "Specialized Bus Financing" card grid was missing 4 of 10 pages
+
+**What changed:** The `BUS_CARDS` list that powers the "Specialized Bus Financing"
+card grid on both the home page and the Industries page only had 6 entries
+(motorcoach, used bus, church bus, start-up charter, shuttle/cutaway, school bus).
+Added the 4 missing landing pages to that same list: tow truck financing, TRAC lease
+vs. loan, motorcoach & bus refinancing, and limo & party bus financing. Each new card's
+title/pill/description is a short restatement of that page's own hero copy — no new
+facts, rates, terms, or claims anywhere.
+
+**Why:** The 2026-11-16 and 2026-12-14 log entries both flagged this grid as a fixed
+6-card list that hadn't kept up with new landing pages as they shipped. With every
+"more landing pages" backlog item now built (10 bus/truck pages total), this was the
+clearest concrete, public-research-only gap to close — it's pure internal linking and
+discoverability (helps crawlers and visitors actually find the newer pages), not a new
+content or market decision, so unlike recent weeks it needs no Alex fact-check on new
+vehicle categories or buyer segments.
+
+**Needs Alex:** none — no new facts or wording, only links added from existing page
+copy.
+
+**Validated:** JSON-LD parses on every page, exactly one `<h1>` per page, no broken
+internal `.html` links (sitewide check), no page title changed so none newly exceed the
+~60-character guideline. Screenshotted the home page and Industries page (desktop
+1440px and mobile 390px) — both now show all 10 bus/truck cards in the existing
+two-column (desktop) / single-column (mobile) grid, large font scale preserved, no
+layout regressions.
+
+**What's next:** Items still blocked on Alex/Mike/Steven or external access: Search
+Console sitemap/indexing status and baseline pull, Google Business Profile address fix
++ directory citation cleanup, expanding the thin industry pages with real detail, and
+the footer "Equipment Inventory" link decision. The limo/party bus page from last week
+is still awaiting Alex's confirmation that it's a market Charabanc wants to target; this
+week's change makes that page easier to find either way. No further public-research-only
+backlog items are queued; next week's pick will likely need one of the above to unblock,
+or a fresh idea from competitor/keyword research (noted this week: Crestmont Capital
+markets a dedicated "Passenger Van Financing" page — a vehicle category not on this site
+at all — as a possible future candidate, flagged here rather than built, since it would
+be a new vehicle category needing Alex's confirmation same as limo/party bus).
+
 ## 2026-12-14 — New landing page: Limo Bus & Party Bus Financing
 
 **What changed:** Added `/limo-party-bus-financing` using the existing landing-page
