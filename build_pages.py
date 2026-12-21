@@ -282,6 +282,14 @@ BUS_CARDS = [
      "Shuttle and cutaway buses for hotels, senior living, daycare and airport routes."),
     ("school-bus-financing.html", "School Bus Financing", "Districts, private &amp; contract fleets",
      "School buses for school districts, private schools, daycares, Head Start and student transportation contractors."),
+    ("tow-truck-financing.html", "Tow Truck Financing", "Any size truck",
+     "Wreckers, rollbacks and rotators, light-duty to heavy-duty, generally under 10 years old."),
+    ("trac-lease-vs-loan.html", "TRAC Lease vs. Loan", "Loans, TRAC &amp; municipal leases",
+     "Compare equipment loans, TRAC leases, and municipal leases side by side before you decide."),
+    ("motorcoach-refinancing.html", "Motorcoach &amp; Bus Refinancing", "App-only to $750K",
+     "Refinance a motorcoach, bus, or tow truck you already own, structured as a loan or TRAC lease."),
+    ("limo-party-bus-financing.html", "Limo &amp; Party Bus Financing", "Any event season",
+     "Limo buses and party buses for limousine companies, party bus operators, and wedding, prom and corporate event routes."),
 ]
 BUS_CARDS_HTML = '<div class="industry-cards cols-2">\n      ' + "\n      ".join(
     f'<a class="industry-card" href="{href}"><h3>{name}</h3><p>{desc}</p><span class="cap-pill">{pill}</span></a>'
