@@ -1,5 +1,69 @@
 # Charabanc Financial — SEO Log
 
+## 2026-12-28 — Trim over-length meta descriptions (5 pages)
+
+**What changed:** Sitewide audit of every page's `<meta name="description">` against
+the ~155–160 character guideline Google generally won't truncate in search results
+(the same guideline the 2026-12-07 log entry applied to `<title>` tags). Five pages
+were over 160 characters; all five are now 152–159. Only wording was tightened
+(removed redundant words like "and" before "floorplan," "with" before "100%
+financing," "approvals" where "to" already implies it) — no fact, rate, term, or claim
+was added, removed, or changed:
+- `commercial-financing.html`: 170 → 159 chars.
+- `industries.html`: 175 → 154 chars.
+- `limo-party-bus-financing.html`: 189 → 159 chars.
+- `resources.html`: 193 → 156 chars.
+- `manufacturing-printing.html`: 161 → 152 chars (the one page already right at the
+  edge of the guideline; included for consistency while doing this pass).
+
+Because `page()`'s single `description` argument also supplies `og:description` and
+`twitter:description` (see `write()`'s comment on how OG/Twitter tags are derived),
+each edit updated all three tags on that page in one place — no separate OG/Twitter
+params to touch.
+
+**Why:** With every "more landing pages" backlog item shipped (confirmed this week:
+used bus, TRAC vs. loan, shuttle/cutaway, start-up charter, school bus, motorcoach
+refinancing, plus the interactive tow-truck and limo/party-bus additions — all ten are
+live and cross-linked), and every other backlog item blocked on Search Console, Google
+Business Profile, directory logins, or facts only Alex/Frank have, this was the clearest
+concrete, public-research-only gap: a sitewide description-length check (the sibling of
+the already-completed title-length check) turned up five pages Google was likely
+truncating or rewriting in search snippets.
+
+**Needs Alex:** none — wording-only trim, no new claims.
+
+**Found but out of scope this week — flagged for a future title-length cleanup pass:**
+three page titles are over the ~60-character guideline (pre-existing, not touched by
+this change): `construction-forestry.html` (64 chars, "Logging & Construction
+Equipment Loans | Charabanc Financial"), `corporate-services.html` (63 chars, "Business
+Valuation & M&A Advisory | Charabanc Financial"), and `services.html` (63 chars,
+"Equipment Finance & Advisory Services | Charabanc Financial").
+
+**Also noted, not built:** last week's log flagged Crestmont Capital's "Passenger Van
+Financing" as a possible future landing-page topic. On review, it's a bigger leap than
+prior additions like limo/party buses (still buses) — passenger vans (e.g., shuttle
+vans) aren't mentioned anywhere on the site today as financeable equipment, so building
+that page would mean implying a vehicle category Charabanc finances without
+confirmation. Per the "skip and list under Needs Alex" rule, this is flagged as a
+question rather than built: **does Charabanc finance passenger vans (e.g., Sprinter/
+Transit-style shuttle vans), and if so, is a dedicated landing page worth building?**
+
+**Validated:** every JSON-LD block parses, exactly one `<h1>` per page, no broken
+internal `.html` links (sitewide check), every meta description now ≤160 characters
+(max is now exactly 160, on `construction-forestry.html`, unchanged by this PR).
+Screenshots not taken: this change only touches `<head>` meta tags (description/og:
+description/twitter:description), so rendered page body and layout are byte-for-byte
+unchanged from before — nothing visible to screenshot. Playwright's Python package also
+isn't installed in this environment, consistent with the 2026-10-22 log note.
+
+**What's next:** Candidate for a future week: fix the three title-length overages
+found above. Items still blocked on Alex/Mike/Steven or external access: Search Console
+sitemap/indexing status and baseline pull, Google Business Profile address fix +
+directory citation cleanup, expanding the thin industry pages with real detail, and the
+footer "Equipment Inventory" link decision. The passenger-van-financing question above
+is a new "Needs Alex" item; if confirmed, it would be next week's or a future week's
+landing-page addition following the same building blocks as the other bus pages.
+
 ## 2026-12-21 — Fix: "Specialized Bus Financing" card grid was missing 4 of 10 pages
 
 **What changed:** The `BUS_CARDS` list that powers the "Specialized Bus Financing"
