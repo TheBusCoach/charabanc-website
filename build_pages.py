@@ -654,7 +654,7 @@ cf_body = page_header(
   </div>
 </section>"""
 write("commercial-financing.html", page(
-    "Equipment Loans & TRAC Leases", "Commercial equipment financing: loans, capital and operating leases, TRAC and municipal leases, and floorplan and retail vendor programs. Application-only under $150,000.",
+    "Equipment Loans & TRAC Leases", "Commercial equipment financing: loans, capital and operating leases, TRAC and municipal leases, floorplan and vendor programs. Application-only under $150,000.",
     "services.html", cf_body
 ))
 
@@ -739,7 +739,7 @@ industries_body = page_header(
   </div>
 </section>"""
 write("industries.html", page(
-    "Industries We Finance", "Financing for motorcoaches and buses, trucks, construction and forestry equipment, manufacturing and printing equipment, audio/video, professional firms, and syndicated deals.",
+    "Industries We Finance", "Financing for motorcoaches, buses, trucks, construction/forestry, manufacturing/printing equipment, audio/video, professional firms, and syndicated deals.",
     "industries.html", industries_body
 ))
 
@@ -825,7 +825,7 @@ industry_page(
     "CHARABANC's manufacturing and printing financing is fast, affordable and reputable, covering all types of production equipment.",
     ["Scanners", "Fabricating Systems", "38&ndash;350 Ton Punch Presses", "Weld Cells", "Press Brakes", "Machine Tools", "Lasers", "Shuttle Systems"],
     seo_title="Manufacturing & Printing Financing",
-    seo_desc="Financing for punch presses, press brakes, weld cells, lasers, machine tools and printing equipment. New and used, up to $250,000, with 100% financing available.",
+    seo_desc="Financing for punch presses, press brakes, weld cells, lasers, machine tools and printing equipment. New/used, up to $250,000, 100% financing available.",
 )
 
 industry_page(
@@ -1733,7 +1733,7 @@ lp_body = (
 )
 write("limo-party-bus-financing.html", page(
     "Limo & Party Bus Financing",
-    "Financing for limo buses and party buses: limousine companies, party bus operators, and wedding, prom and corporate event transportation. New and used, app-only approvals to $750K in hours.",
+    "Limo bus and party bus financing for limousine companies and party bus operators: wedding, prom and corporate event transportation. App-only to $750K in hours.",
     "industries.html", lp_body,
     extra_head=lp_faq_ld + breadcrumb_ld([("Industries", "industries.html"), ("Transportation", "transportation.html"), ("Limo & Party Bus Financing", "limo-party-bus-financing.html")]),
 ))
@@ -1860,7 +1860,7 @@ resources_body = page_header(
   </div>
 </section>"""
 write("resources.html", page(
-    "Apply for Financing", "Apply online for motorcoach, bus and equipment financing with Charabanc Financial: a short credit application with document upload, plus the personal financial statement and church application.",
+    "Apply for Financing", "Apply online for motorcoach, bus and equipment financing: a short credit application, document upload, personal financial statement, and church application.",
     "resources.html", resources_body
 ))
 
